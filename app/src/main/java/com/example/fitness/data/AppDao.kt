@@ -4,6 +4,22 @@ import androidx.room.*
 
 @Dao
 interface AppDao {
+    @Insert
+    suspend fun insertVisit(visit: Visit)
+
+    @Update
+    suspend fun updateVisit(visit: Visit)
+
+    @Delete
+    suspend fun deleteVisit(visit: Visit)
+
+    @Query("SELECT * FROM visits WHERE membershipId = :membershipId ORDER BY date DESC")
+    suspend fun getVisitsByMembershipId(membershipId: Int): List<Visit>
+
+    @Query("SELECT * FROM visits WHERE id = :visitId")
+    suspend fun getVisitById(visitId: Int): Visit?
+    @Query("SELECT * FROM memberships WHERE id = :membershipId")
+    suspend fun getMembershipById(membershipId: Int): Membership?
     @Insert suspend fun insertMembership(membership: Membership)
     @Update suspend fun updateMembership(membership: Membership)
     @Delete suspend fun deleteMembership(membership: Membership)

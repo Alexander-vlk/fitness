@@ -28,7 +28,12 @@ import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MembershipScreen(db: AppDatabase, client: Client, onBack: () -> Unit = {}) {
+fun MembershipScreen(
+    db: AppDatabase,
+    client: Client,
+    onNavigateToVisits: (Membership) -> Unit,
+    onBack: () -> Unit = {}
+) {
     val context = LocalContext.current
     val memberships = remember { mutableStateListOf<Membership>() }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -79,7 +84,9 @@ fun MembershipScreen(db: AppDatabase, client: Client, onBack: () -> Unit = {}) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp)
-                        .clickable { /* можно добавить открытие списка посещений */ },
+                        .clickable {
+                            onNavigateToVisits(membership)
+                        },
                     elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
                     Row(

@@ -43,7 +43,7 @@ fun ClientScreen(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Клиенты") }) },
+        topBar = { TopAppBar(title = { Text("Список клиентов") }) },
         floatingActionButton = {
             FloatingActionButton(onClick = {
                 showClientDialog(context, db, null, lifecycleOwner) { newClient ->
